@@ -401,6 +401,11 @@
               </span>
             </span>
           </div>
+          <div class="dcg-keypad-btn-container" style="flex-grow:0.8">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="space" aria-label="半角スペース" ontap="">
+              <span class="dcg-keypad-btn-content"></span>
+            </span>
+          </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:1">
             <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-all" aria-label="全選択" ontap="">
               <span class="dcg-keypad-btn-content">
@@ -577,6 +582,9 @@
           case "select-all":
             this.selectAllMathExpression();
             break;
+          case "space":
+            this.handleSpace();
+            break;
           case "return":
             this.handleReturn();
             break;
@@ -691,6 +699,16 @@
         window.Calc.controller.dispatch({ type: "keypad/press-key", key: "Enter" });
       } catch (error) {
         console.error("Error handling return:", error);
+      }
+    }
+
+    handleSpace() {
+      try {
+        if (window.Calc && window.Calc.focusedMathQuill && window.Calc.focusedMathQuill.mq) {
+          window.Calc.controller.dispatch({ type: "keypad/type-text", text: " " });
+        }
+      } catch (error) {
+        console.error("Error handling space:", error);
       }
     }
 
