@@ -8,7 +8,6 @@
       this.ariaHiddenObserver = null; // aria-hidden専用Observer
       this.customKeyboard = null;
       this.isShiftPressed = false;
-      this.isShowMessageVisible = false; // デバッグ用 trueにすると画面上部にメッセージを表示
 
       // イベントハンドラ管理
       this.attachedEventHandlers = new Map(); // ボタンとイベントハンドラのマップ
@@ -548,11 +547,9 @@
           window.Calc.controller.dispatch({ type: "keypad/type-text", text: symbol });
         } else {
           console.warn("Calc.focusedMathQuill.mq not available");
-          this.showMessage(`MathQuillが利用できません: ${symbol}`);
         }
       } catch (error) {
         console.error("Error inserting symbol:", error);
-        this.showMessage("文字の挿入でエラーが発生しました");
       }
     }
 
@@ -562,11 +559,9 @@
           window.Calc.controller.dispatch({ type: "keypad/press-key", key: "Backspace" });
         } else {
           console.warn("Calc.focusedMathQuill.mq not available for backspace");
-          this.showMessage("バックスペースの処理に失敗しました");
         }
       } catch (error) {
         console.error("Error handling backspace:", error);
-        this.showMessage("バックスペースでエラーが発生しました");
       }
     }
 
@@ -588,7 +583,6 @@
         }
       } catch (error) {
         console.error("Error handling action:", error);
-        this.showMessage(`アクション実行でエラーが発生しました: ${action}`);
       }
     }
 
@@ -628,12 +622,9 @@
       try {
         if (window.Calc && window.Calc.focusedMathQuill && window.Calc.focusedMathQuill.mq) {
           window.Calc.focusedMathQuill.keystroke("Shift-Left");
-        } else {
-          this.showMessage("MathQuillが利用できません");
         }
       } catch (error) {
         console.error("Error selecting left:", error);
-        this.showMessage("左選択でエラーが発生しました");
       }
     }
 
@@ -642,12 +633,9 @@
       try {
         if (window.Calc && window.Calc.focusedMathQuill && window.Calc.focusedMathQuill.mq) {
           window.Calc.focusedMathQuill.keystroke("Shift-Right");
-        } else {
-          this.showMessage("MathQuillが利用できません");
         }
       } catch (error) {
         console.error("Error selecting right:", error);
-        this.showMessage("右選択でエラーが発生しました");
       }
     }
 
@@ -659,23 +647,13 @@
             selection.latex.slice(selection.startIndex, selection.endIndex) ||
             window.Calc.focusedMathQuill.mq.latex();
           if (latex) {
-            navigator.clipboard
-              .writeText(latex)
-              .then(() => {
-                this.showMessage("コピーしました");
-              })
-              .catch(() => {
-                this.showMessage("コピーに失敗しました");
-              });
-          } else {
-            this.showMessage("コピーする内容がありません");
+            navigator.clipboard.writeText(latex).catch((error) => {
+              console.error("Error copying:", error);
+            });
           }
-        } else {
-          this.showMessage("MathQuillが利用できません");
         }
       } catch (error) {
         console.error("Error copying:", error);
-        this.showMessage("コピーでエラーが発生しました");
       }
     }
 
@@ -688,17 +666,13 @@
               window.Calc.focusedMathQuill.mq.write(text);
               // 空文字をタイプして、MathQuillの状態を更新
               window.Calc.controller.dispatch({ type: "keypad/type-text", text: "" });
-              this.showMessage("ペーストしました");
-            } else {
-              this.showMessage("ペーストに失敗しました");
             }
           })
-          .catch(() => {
-            this.showMessage("ペーストに失敗しました");
+          .catch((error) => {
+            console.error("Error pasting:", error);
           });
       } catch (error) {
         console.error("Error pasting:", error);
-        this.showMessage("ペーストでエラーが発生しました");
       }
     }
 
@@ -706,51 +680,18 @@
       try {
         if (window.Calc && window.Calc.focusedMathQuill && window.Calc.focusedMathQuill.mq) {
           window.Calc.focusedMathQuill.mq.select();
-          this.showMessage("全選択しました");
-        } else {
-          this.showMessage("全選択に失敗しました");
         }
       } catch (error) {
         console.error("Error selecting all:", error);
-        this.showMessage("全選択でエラーが発生しました");
       }
     }
 
     handleReturn() {
       try {
         window.Calc.controller.dispatch({ type: "keypad/press-key", key: "Enter" });
-        this.showMessage("Enterキーが押されました");
       } catch (error) {
         console.error("Error handling return:", error);
-        this.showMessage("Enterキーでエラーが発生しました");
       }
-    }
-
-    showMessage(text) {
-      if (!this.isShowMessageVisible) return;
-      // 簡単なトースト通知を表示
-      const message = document.createElement("div");
-      message.className = "dcg-custom-message";
-      message.textContent = text;
-      message.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: #333;
-        color: white;
-        padding: 10px 20px;
-        border-radius: 5px;
-        z-index: 10000;
-        font-family: Arial, sans-serif;
-        font-size: 14px;
-      `;
-      document.body.appendChild(message);
-
-      setTimeout(() => {
-        if (message.parentNode) {
-          message.parentNode.removeChild(message);
-        }
-      }, 2000);
     }
 
     hideDefaultKeyboard() {

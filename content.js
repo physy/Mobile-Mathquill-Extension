@@ -1,8 +1,6 @@
 (function () {
   "use strict";
 
-  console.log("Desmos mobile mathquill assistant content script loaded");
-
   // ページコンテキストで実行するスクリプトを注入
   function injectPageScript() {
     const script = document.createElement("script");
