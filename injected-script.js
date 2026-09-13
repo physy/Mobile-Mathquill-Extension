@@ -181,7 +181,7 @@
       // 新しいギリシャ文字ボタンDOMを作成
       const newButtonHTML = `
         <div class="dcg-keypad-btn-container" style="flex-grow:1">
-          <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" aria-label="ギリシャ文字キーボード" ontap="" data-custom-greek="true">
+          <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" aria-label="Greek keyboard" ontap="" data-custom-greek="true">
             <span class="dcg-keypad-btn-content">
               <div class="dcg-mq-math-mode dcg-static-mathquill-view">
                 <span class="dcg-mq-root-block" aria-hidden="true">
@@ -334,7 +334,7 @@
 
       return `
         <div class="dcg-keypad-btn-container" style="flex-grow:1">
-          <span role="button" class="dcg-keypad-btn dcg-btn-light-on-gray" data-symbol="${normal}" data-symbol-shift="${shift}" aria-label="${normal}/${shift}" ontap="">
+          <span role="button" class="dcg-keypad-btn dcg-btn-light-on-gray" data-symbol="${normal}" data-symbol-shift="${shift}" aria-label="Greek letter ${normal}; Shift: ${shift}" ontap="">
             <span class="dcg-keypad-btn-content">
               <div class="dcg-mq-math-mode dcg-static-mathquill-view">
                 <span class="dcg-mq-root-block" aria-hidden="true">${
@@ -362,7 +362,7 @@
     generateBackspaceButton() {
       return `
         <div class="dcg-keypad-btn-container" style="flex-grow:1.5">
-          <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" dcg-command="backspace" data-action="backspace" aria-label="バックスペース" ontap="">
+          <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" dcg-command="backspace" data-action="backspace" aria-label="Backspace" ontap="">
             <span class="dcg-keypad-btn-content"><i class="dcg-icon-delete" aria-hidden="true"></i></span>
           </span>
         </div>
@@ -373,12 +373,12 @@
       return `
         <div class="dcg-keypad-row">
           <div class="dcg-keypad-btn-container" style="flex-grow:1.5">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray dcg-keyboard-close" dcg-command="123" aria-label="数値に切り替え" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray dcg-keyboard-close" dcg-command="123" aria-label="Switch to numeric keyboard" ontap="">
               <span class="dcg-keypad-btn-content">1 2 3</span>
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:0.8">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-left" aria-label="左選択" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-left" aria-label="Select left" ontap="">
               <span class="dcg-keypad-btn-content">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                   <title>Left Select</title>
@@ -390,7 +390,7 @@
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:0.8">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-right" aria-label="右選択" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-right" aria-label="Select right" ontap="">
               <span class="dcg-keypad-btn-content">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                   <title>Right Select</title>
@@ -402,7 +402,7 @@
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:0.8">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="space" aria-label="半角スペース" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="space" aria-label="Space" ontap="">
               <span class="dcg-keypad-btn-content">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                   <title>Space</title>
@@ -414,7 +414,7 @@
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:1">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-all" aria-label="全選択" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="select-all" aria-label="Select all" ontap="">
               <span class="dcg-keypad-btn-content">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                   <title>Select all</title>
@@ -426,7 +426,7 @@
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:1">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="copy" aria-label="コピー" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="copy" aria-label="Copy" ontap="">
               <span class="dcg-keypad-btn-content">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                   <title>Copy</title>
@@ -441,7 +441,7 @@
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:1">
-            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="paste" aria-label="ペースト" ontap="">
+            <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="paste" aria-label="Paste" ontap="">
               <span class="dcg-keypad-btn-content">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
                 <title>Paste</title>
