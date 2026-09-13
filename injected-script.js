@@ -403,7 +403,14 @@
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:0.8">
             <span role="button" class="dcg-keypad-btn dcg-btn-dark-on-gray" data-action="space" aria-label="半角スペース" ontap="">
-              <span class="dcg-keypad-btn-content"></span>
+              <span class="dcg-keypad-btn-content">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
+                  <title>Space</title>
+                  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 15 v4 h12 V15" />
+                  </g>
+                </svg>
+              </span>
             </span>
           </div>
           <div class="dcg-keypad-btn-container" style="flex-grow:1">
